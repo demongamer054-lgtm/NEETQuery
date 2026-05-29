@@ -1,10 +1,110 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>My Website</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEETQuery - Ultimate Aspirant Hub</title>
+    <style>
+        :root {
+            --primary: #0070f3;
+            --secondary: #00dfd8;
+            --background: #0a0f1d;
+            --surface: #161b33;
+            --text: #ffffff;
+            --text-muted: #8fa0dd;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: var(--background); color: var(--text); padding: 15px; }
+        header { text-align: center; padding: 30px 10px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 16px; margin-bottom: 20px; box-shadow: 0 4px 30px rgba(0, 112, 243, 0.2); }
+        header h1 { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.5px; }
+        header p { color: rgba(255,255,255,0.85); font-size: 0.9rem; margin-top: 5px; }
+        
+        .ad-space { background: #121624; border: 1px dashed #3a4263; border-radius: 12px; padding: 15px; text-align: center; color: var(--text-muted); font-size: 0.8rem; margin-bottom: 20px; }
+        
+        .section-title { font-size: 1.1rem; margin: 25px 0 10px 5px; color: var(--secondary); letter-spacing: 0.5px; text-transform: uppercase; }
+        
+        .grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+        .card { background: var(--surface); border-radius: 14px; padding: 16px; border: 1px solid rgba(255,255,255,0.05); transition: 0.2s; }
+        .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: #fff; }
+        .card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.4; margin-bottom: 12px; }
+        
+        .btn { display: inline-block; width: 100%; text-align: center; background: var(--primary); color: #fff; padding: 10px; border-radius: 8px; text-decoration: none; font-size: 0.9rem; font-weight: 600; border: none; cursor: pointer; }
+        .btn-alt { background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid rgba(255,255,255,0.1); }
+        
+        select { width: 100%; padding: 12px; background: #0e1222; color: #fff; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; font-size: 0.9rem; margin-bottom: 12px; appearance: none; }
+        .result-box { background: rgba(0, 112, 243, 0.1); border-left: 4px solid var(--primary); padding: 12px; border-radius: 0 8px 8px 0; display: none; font-size: 0.85rem; line-height: 1.5; }
+        
+        footer { text-align: center; padding: 30px 10px; color: var(--text-muted); font-size: 0.8rem; }
+    </style>
 </head>
 <body>
-  <h1>Hello World</h1>
-  <p>My first website</p>
+
+    <header>
+        <h1>NEETQuery Hub</h1>
+        <p>Smart Tools & Resources for Future Doctors</p>
+    </header>
+
+    <div class="ad-space">
+        <p>⚡ Sponsored Content / Google AdSense Slot ⚡</p>
+    </div>
+
+    <h2 class="section-title">📊 Quick Weightage Checker</h2>
+    <div class="card">
+        <p>Select a critical biology unit to see its high-weightage priority chapters instantly.</p>
+        <select id="unitSelect" onchange="checkWeightage()">
+            <option value="">-- Choose a Biology Unit --</option>
+            <option value="cell">Unit: Cell Structure & Function</option>
+            <option value="human">Unit: Human Physiology</option>
+            <option value="genetics">Unit: Genetics & Evolution</option>
+        </select>
+        <div id="result" class="result-box"></div>
+    </div>
+
+    <h2 class="section-title">📚 Premium Recommended Resources</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Best Biology NCERT Gear</h3>
+            <p>Cracking NEET requires mastering line-by-line textbook concepts. Check out the most highly rated question banks and errorless guidebooks available online.</p>
+            <a href="#" target="_blank" class="btn">View Recommended Books</a>
+        </div>
+        
+        <div class="card">
+            <h3>Essential Study Tools</h3>
+            <p>From smart timers to ergonomic study lights, optimize your preparation room setup for those intense revision marathons.</p>
+            <a href="#" target="_blank" class="btn btn-alt">Browse Study Toolkit</a>
+        </div>
+    </div>
+
+    <div class="ad-space" style="margin-top: 25px;">
+        <p>⚡ Sponsored Content / Google AdSense Slot ⚡</p>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 NEETQuery. Built for excellence.</p>
+    </footer>
+
+    <script>
+        function checkWeightage() {
+            const select = document.getElementById('unitSelect');
+            const resultDiv = document.getElementById('result');
+            const val = select.value;
+            
+            let html = "";
+            if(val === "cell") {
+                html = "<strong>🔥 High Priority Chapters:</strong><br>• Cell: The Unit of Life (High weightage)<br>• Cell Cycle and Cell Division (Consistently 2-3 questions)";
+            } else if(val === "human") {
+                html = "<strong>🔥 High Priority Chapters:</strong><br>• Chemical Coordination & Integration<br>• Neural Control & Conduction<br>• Body Fluids & Circulation";
+            } else if(val === "genetics") {
+                html = "<strong>🔥 High Priority Chapters:</strong><br>• Principles of Inheritance & Variation<br>• Molecular Basis of Inheritance (Extremely High weightage)";
+            }
+            
+            if(val) {
+                resultDiv.innerHTML = html;
+                resultDiv.style.display = 'block';
+            } else {
+                resultDiv.style.display = 'none';
+            }
+        }
+    </script>
 </body>
 </html>
